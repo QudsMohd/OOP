@@ -12,6 +12,24 @@
 // false
 
 // Write the class Rectangle here.
+class Rectangle {
+  constructor(
+    private readonly width: number,
+    private readonly height: number
+  ) {}
+
+  get area(): number {
+    return this.width * this.height;
+  }
+
+  get perimeter(): number {
+    return (this.width + this.height) * 2;
+  }
+
+  isSquare(): boolean {
+    return this.width === this.height;
+  }
+}
 
 const room = new Rectangle(4, 5);
 const tile = new Rectangle(2, 2);

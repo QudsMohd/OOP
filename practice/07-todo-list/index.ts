@@ -18,6 +18,35 @@ interface Todo {
 }
 
 // Write the class TodoList here.
+class TodoList {
+  private todos: Todo[] = [];
+  private nextId: number = 1;
+
+  add(title:string): void {
+    this.todos.push({
+      id: this.nextId,
+      title: title,
+      done: false
+    });
+
+    this.nextId++;
+  }
+  toggle(id: number): void {
+     const todo = this.todos.find((item) => item.id === id);
+
+    if (todo) {
+      todo.done = !todo.done;
+    }
+
+  }
+  get remaining(): number {
+    return this.todos.filter((todo) => !todo.done).length;
+  }
+
+  all(): Todo[] {
+    return this.todos;
+  }
+}
 
 const list = new TodoList();
 list.add("Learn classes");
